@@ -22,34 +22,35 @@ body{overflow:hidden} .hero{position:fixed;inset:0;min-height:100dvh;z-index:30;
 @media(max-width:760px){#people{grid-template-columns:repeat(2,minmax(0,1fr))}.nav.expanded .music{top:calc(100% + 332px);max-height:calc(100dvh - 390px);overflow:auto}.nav.expanded .links{max-height:332px;overflow:auto}}
 @media(max-width:520px){#people{grid-template-columns:1fr}}
 
-/* Prologue comic: original PNG ratio, page-by-page reader */
-.comic{max-width:900px;margin:0 auto 24px;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 12px 45px #a95e7210}
-.comic-head{padding:20px 22px 12px;text-align:center;background:linear-gradient(130deg,#fff5f6,#fffaf0)}
+/* Prologue comic: continuous vertical webtoon reader */
+.comic{max-width:900px;margin:0 auto 24px;background:#fff;overflow:hidden;border-radius:20px;box-shadow:0 12px 45px #a95e7210}
+.comic-head{padding:22px 16px;text-align:center;background:linear-gradient(130deg,#fff5f6,#fffaf0);border:1px solid var(--line);border-radius:20px 20px 0 0}
 .comic-head h3{font-family:'Noto Serif KR',serif;font-size:23px;color:#8e2e50}
 .comic-head p{font-size:12px;color:#826a77;margin-top:4px}
-.comic-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:#fffaf5;border-block:1px solid var(--line)}
-.comic-toolbar button,.comic-toolbar select,.comic-retry,.comic-open{font:inherit;font-size:13px;border:1px solid var(--line);background:white;color:var(--red);border-radius:20px;padding:7px 13px;min-height:40px}
-.comic-toolbar button:disabled{opacity:.35;cursor:default}.comic-toolbar button:not(:disabled):hover,.comic-retry:hover,.comic-open:hover{background:#fae0e9;border-color:var(--red)}
-.comic-position{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink)}
-.comic-progress{height:4px;background:#f2e0e6}.comic-progress span{display:block;height:100%;background:var(--red);transition:width .2s}
-.comic-stage{background:#fff;min-height:180px;display:grid;place-items:center;scroll-margin-top:12px}
-.comic-page{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;margin:auto}
-.comic [hidden]{display:none!important}.comic-message{padding:40px 16px;text-align:center;color:#826a77;font-size:13px;overflow-wrap:anywhere}.comic-message strong{display:block;color:var(--ink);font-size:16px;margin-bottom:8px}.comic-retry{margin-top:12px}
-.comic-footer{padding:12px 16px;text-align:center;color:#826a77;font-size:12px}.comic-open{display:inline-block;margin:0 0 7px}.comic-end{margin:0 auto 14px;text-align:center;padding:14px;background:#fff1e6;border-radius:12px;color:#8e2e50;font-size:13px}.comic-end button{margin-top:8px}
-.synopsis{margin:0 auto 20px;max-width:900px}.synopsis summary{cursor:pointer;font-weight:700;color:var(--red);padding:12px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}.synopsis[open] summary{margin-bottom:12px}.synopsis .prologue{padding:clamp(20px,4vw,42px)}
-@media(max-width:520px){.comic{border-radius:12px}.comic-head{padding:14px 9px 10px}.comic-toolbar{padding:8px;gap:5px}.comic-toolbar button,.comic-toolbar select{padding:7px 9px;font-size:12px}.comic-position{gap:4px;font-size:12px}.comic-footer{padding:10px}.comic-stage{min-height:140px}}
+.comic-stream{display:block;width:100%;margin:0;padding:0;background:#fff;line-height:0}
+.comic-sheet{display:block;margin:0;padding:0;width:100%;position:relative}
+.comic-page{display:block;width:100%;height:auto;margin:0;padding:0;border:0;max-width:100%}
+.comic-sheet.pending .comic-page{aspect-ratio:2/3;background:linear-gradient(135deg,#fffafa,#f8eeee);color:transparent}
+.comic [hidden],.synopsis[hidden],.chapter-controls[hidden]{display:none!important}
+.comic-message{padding:35px 16px;text-align:center;color:#826a77;font-size:13px;line-height:1.8;overflow-wrap:anywhere;border:1px dashed var(--line);background:#fffaf5}
+.comic-message strong{display:block;color:var(--ink);font-size:16px;margin-bottom:8px}
+.comic-end,.synopsis-actions{text-align:center;padding:36px 18px;background:linear-gradient(130deg,#fff1f4,#fff8e9);color:#8e2e50;line-height:1.8}
+.comic-end h3{font-family:'Noto Serif KR',serif;font-size:24px;margin:5px 0}
+.comic-end p{font-size:13px;color:#826a77}
+.comic-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px;padding-bottom:5px}
+.comic-secondary,.comic-retry{font:inherit;font-weight:700;border:1px solid #e4b8c7;background:white;color:var(--red);border-radius:40px;padding:11px 22px;min-height:44px}
+.comic-secondary:hover,.comic-retry:hover{background:#fae0e9;border-color:var(--red)}
+.comic-retry{margin-top:12px;font-size:13px}
+.synopsis{max-width:900px;margin:0 auto 24px}.synopsis .prologue{padding:clamp(20px,4vw,42px)}.synopsis-actions{margin-top:16px;border-radius:16px}.synopsis-title{margin:0 0 16px;font:700 24px/1.5 'Noto Serif KR',serif;color:var(--red)}
+@media(max-width:760px){#intro .comic{margin-inline:-16px;border-radius:0}.comic-head{border-radius:0;padding:16px 12px}.comic-end,.synopsis-actions{padding:26px 14px}.comic-actions{gap:12px}.comic-actions button{flex:1 1 180px}}
 </style></head><body><header class="hero" id="top"><div class="gate-panel gate-left"></div><div class="gate-panel gate-right"></div><span class="petal" style="left:9%;top:20%">✿</span><span class="petal" style="right:12%;top:13%;animation-delay:-3s">❀</span><span class="petal" style="left:15%;bottom:18%;animation-delay:-5s">✦</span><span class="petal" style="right:8%;bottom:24%">✿</span><div class="hero-inner"><svg class="torii" viewBox="0 0 120 95" aria-hidden="true"><path d="M8 13 Q60 27 112 13 M17 23 H103 M14 43 H106 M34 24 L30 88 M86 24 L90 88 M60 24 V43" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M50 28 H70 V40 H50Z" fill="#e8ba70"/></svg><span class="eyebrow">KAMIMORI · YAKUMO SHRINE · ROMANTIC COMEDY</span><h1>백귀연화</h1><p class="jp">百鬼恋花</p><p class="tagline">천년 묵은 요괴님들, 신사 부흥부터 연애까지!</p><p>교토의 어느 산간 도시에서 시작되는<br>조금 기묘하고, 몹시 소란스러운 일상.</p><button class="primary" id="enter">✿ &nbsp; 대문 열기</button><p style="font-size:11px;margin-top:14px;color:#a35d72">입장 시 배경음악이 재생됩니다.</p></div></header>
 <div class="reader" id="reader" inert><nav class="nav"><button class="menu-toggle" aria-expanded="false">☰ 메뉴</button><a class="brand" href="#top">✿ 백귀연화</a><div class="links"><a href="#intro">00 서문</a><a href="#world">01 세계관</a><a href="#city">02 도시 안내</a><a href="#festivals">03 축제</a><a href="#characters">04 등장인물</a><a href="#start">05 이야기</a></div><div class="music"><strong>♫ BACKGROUND MUSIC</strong><span class="music-status" id="musicStatus">백귀연화 · Main Theme</span><button id="musicToggle" type="button" aria-pressed="false">▶ 재생</button><label>음량 <input id="volume" type="range" min="0" max="1" step="0.01" value="0.35"></label><label>내 음악으로 임시 변경 <input id="musicFile" type="file" accept="audio/*"></label><button id="resetMusic" type="button" hidden>기본 테마로 돌아가기</button><!-- BGM 교체: assets/music/bgm.mp3 파일을 덮어쓰세요. 캐시가 남으면 src의 v=4 숫자를 올리세요. --> <audio id="bgm" loop preload="none" src="assets/music/bgm.mp3?v=4"></audio></div></nav>
-<main><section class="wrap" id="intro"><div class="section-head"><span class="eyebrow">00 / PROLOGUE</span><h2>천 년의 약속, 그리고 오늘.</h2></div><div class="comic" id="prologueComic" role="region" aria-label="백귀연화 프롤로그 웹툰" tabindex="0">
-<div class="comic-head"><span class="eyebrow">SPECIAL COMIC / PROLOGUE</span><h3>백귀연화 · 프롤로그 웹툰</h3><p>천 년의 약속에서 시작된 이야기 · 총 12페이지</p></div>
-<div class="comic-toolbar" aria-label="웹툰 페이지 선택"><button type="button" data-comic-prev>← 이전 페이지</button><div class="comic-position"><label for="comicSelect">페이지</label><select id="comicSelect" aria-label="웹툰 페이지 바로 이동"></select><span id="comicCount" aria-live="polite">01 / 12</span></div><button type="button" data-comic-next>다음 페이지 →</button></div>
-<div class="comic-progress" aria-hidden="true"><span id="comicProgress" style="width:8.333%"></span></div>
-<div class="comic-stage" id="comicStage" aria-busy="true"><div id="comicImageHost"></div><div class="comic-message" id="comicMessage" role="status">웹툰을 불러오는 중입니다…</div></div>
-<div class="comic-toolbar" aria-label="웹툰 페이지 넘기기"><button type="button" data-comic-prev>← 이전 페이지</button><span class="comic-position" id="comicBottomCount">01 / 12</span><button type="button" data-comic-next>다음 페이지 →</button></div>
-<div class="comic-footer"><a class="comic-open" id="comicOriginal" target="_blank" rel="noopener" hidden>원본 이미지 새 탭에서 보기 ↗</a><p>페이지 버튼 또는 뷰어에 포커스를 둔 상태에서 ← / → 키로 이동할 수 있습니다.</p></div>
-<div class="comic-end" id="comicEnd" hidden><strong>✿ 프롤로그 END</strong><br>천 년의 약속, 다시 피어나는 인연.<br><button type="button" class="primary" id="comicContinue">세계관 알아보기 →</button></div>
+<main><section class="wrap" id="intro"><div class="section-head"><span class="eyebrow">00 / PROLOGUE</span><h2>천 년의 약속, 그리고 오늘.</h2></div><div class="comic" id="prologueComic" role="region" aria-label="백귀연화 프롤로그 웹툰">
+<div class="comic-head"><span class="eyebrow">SPECIAL COMIC / PROLOGUE</span><h3>백귀연화 · 프롤로그 웹툰</h3><p>아래로 스크롤하여 감상하세요.</p></div>
+<div class="comic-stream" id="comicStream"></div>
+<div class="comic-end" id="comicEnd"><span class="eyebrow">✿ PROLOGUE END</span><h3>천 년의 약속, 다시 피어나는 인연.</h3><p>프롤로그를 읽어 주셔서 감사합니다.</p><div class="comic-actions"><button type="button" class="primary" id="comicContinue">다음 페이지 · 세계관 →</button><button type="button" class="comic-secondary" id="comicSynopsis">시놉시스 텍스트 보기</button></div></div>
 </div>
-<details class="synopsis"><summary>텍스트 시놉시스 읽기</summary><article class="prologue"><p>교토부 중부의 산간 도시, 카미모리시.</p><p>천년 전, 헤이안쿄의 인간들에게 쫓겨난 요괴들이 이 땅에 정착했다.<br>마을 사람들은 요괴들에게 거처와 공물을 제공했고, 요괴들은 그 대가로 마을을 재해와 외부의 위협으로부터 지켜주었다. 그 약속의 증표로 세워진 것이 야쿠모 신사였다.</p><p>그렇게 천년의 시간이 흘렀다.<br>산길에는 아스팔트가 깔렸고, 논밭에는 아파트가 들어섰으며, 신에게 풍년을 기원하던 사람들은 이제 일기예보를 확인한다.<br>요괴들 역시 시대에 맞추어 살아가기 시작했다.</p><p>그러나 한때 도시의 중심이었던 야쿠모 신사를 찾는 사람들은 해마다 줄어들고 있다.<br>천년 전 맺어진 인간과 요괴의 약속을 기억하는 이들도 이제 얼마 남지 않았다.</p><p class="quote">“그렇다면, 다시 찾아오고 싶은 신사를 만들면 되잖아?”</p><p>그렇게 시작된 좌충우돌 신사 부흥 프로젝트. 축제를 준비하고, 손님을 맞이하고, 때로는 마음까지 빼앗기는 나날. 천 년의 인연은 과연 새로운 모습으로 이어질 수 있을까?</p></article></details></section>
+<div class="synopsis" id="prologueSynopsis" hidden><h3 class="synopsis-title" id="synopsisTitle" tabindex="-1">텍스트 시놉시스</h3><article class="prologue"><p>교토부 중부의 산간 도시, 카미모리시.</p><p>천년 전, 헤이안쿄의 인간들에게 쫓겨난 요괴들이 이 땅에 정착했다.<br>마을 사람들은 요괴들에게 거처와 공물을 제공했고, 요괴들은 그 대가로 마을을 재해와 외부의 위협으로부터 지켜주었다. 그 약속의 증표로 세워진 것이 야쿠모 신사였다.</p><p>그렇게 천년의 시간이 흘렀다.<br>산길에는 아스팔트가 깔렸고, 논밭에는 아파트가 들어섰으며, 신에게 풍년을 기원하던 사람들은 이제 일기예보를 확인한다.<br>요괴들 역시 시대에 맞추어 살아가기 시작했다.</p><p>그러나 한때 도시의 중심이었던 야쿠모 신사를 찾는 사람들은 해마다 줄어들고 있다.<br>천년 전 맺어진 인간과 요괴의 약속을 기억하는 이들도 이제 얼마 남지 않았다.</p><p class="quote">“그렇다면, 다시 찾아오고 싶은 신사를 만들면 되잖아?”</p><p>그렇게 시작된 좌충우돌 신사 부흥 프로젝트. 축제를 준비하고, 손님을 맞이하고, 때로는 마음까지 빼앗기는 나날. 천 년의 인연은 과연 새로운 모습으로 이어질 수 있을까?</p></article><div class="synopsis-actions"><div class="comic-actions"><button type="button" class="comic-secondary" id="synopsisBack">← 웹툰으로 돌아가기</button><button type="button" class="primary" id="synopsisContinue">다음 페이지 · 세계관 →</button></div></div></div></section>
 <div class="band"><section class="wrap" id="world"><div class="section-head"><span class="eyebrow">01 / WORLD GUIDE</span><h2>요괴도 오늘을 살아갑니다</h2><p>21세기 일본, 인간과 요괴가 공존하는 몇 안 되는 도시.</p></div><div class="grid"><article class="card"><span class="icon">⛩</span><h3>천 년의 공존</h3><p>거처와 공물을 내어준 인간, 재해와 외부 위협을 막아준 요괴. 야쿠모 신사는 그 오래된 약속의 증표이자 요괴들의 교류 장소다.</p></article><article class="card"><span class="icon">📱</span><h3>현대화의 역설</h3><p>기술의 발전과 도시화, 다른 신토 신앙의 확산으로 신사의 입지는 줄었다. 요괴도 현대 문물에 적응하며 저마다의 일상을 꾸린다.</p></article><article class="card"><span class="icon">✨</span><h3>줄어드는 신앙과 힘</h3><p>참배객과 신앙이 줄며 요괴의 힘도 약해졌다. 강해진 인간의 무기 앞에서 과거처럼 위세를 떨치기도 어렵다. 필요한 것은 싸움이 아니라 사람들의 관심이다.</p></article></div></section></div>
 <section class="wrap" id="city"><div class="section-head"><span class="eyebrow">02 / KAMIMORI WALK</span><h2>카미모리 산책 지도</h2><p>장소를 선택하면 도시의 이야기가 펼쳐집니다. · 가상 개념도</p></div><div class="mapgrid"><div class="map"><svg viewBox="0 0 400 360" role="img" aria-label="산과 신사, 구시가지, 강, 신시가지의 가상 배치"><rect width="400" height="360" rx="18" fill="#f9efd9"/><path d="M0 95 Q60 0 115 60 T240 36 T400 50 V0 H0Z" fill="#a8c7a1"/><path d="M0 120 Q80 40 150 92 T320 80 T400 100" fill="none" stroke="#d0dcb4" stroke-width="30"/><path d="M230 -10 C110 110 330 160 220 250 S170 330 300 380" stroke="#91c9da" stroke-width="48" fill="none"/><path d="M35 183 H365 M55 285 H365 M90 80 V325 M320 100 V330" stroke="#fffdf5" stroke-width="12" fill="none" stroke-linecap="round"/><g font-family="sans-serif" font-size="14" fill="#654653" text-anchor="middle"><text x="73" y="37">산속 가옥</text><text x="158" y="109" font-size="26">⛩</text><text x="158" y="129">야쿠모 신사</text><text x="100" y="211" font-weight="bold">구 시가지</text><text x="100" y="237">♨ 여관 · 이자카야</text><text x="318" y="155" font-weight="bold">신 시가지</text><text x="318" y="214">역 · 쇼핑몰</text><text x="318" y="264">고급 아파트</text><text x="207" y="325" fill="#387e99">카미모리 강</text></g></svg></div><div class="places" id="places"></div></div></section>
 <div class="band"><section class="wrap" id="festivals"><div class="section-head"><span class="eyebrow">03 / FESTIVAL PROJECT</span><h2>야쿠모 신사 부흥 대작전!</h2><p>요괴들의 능력을 활용한 사계절 축제 기획안.</p></div><div class="note"><strong>📋 프로젝트 진행 상태: 기획 중</strong><br>모든 축제는 전통 행사가 아닌 신규 기획안입니다. 아직 개최 실적은 없으며 흥행과 신앙 회복은 보장되지 않습니다. 실제 진행은 캐릭터 채팅 속 선택과 상황에 따라 달라집니다.</div><div class="grid" id="festivalGrid"></div></section></div>
@@ -84,7 +85,7 @@ const dlg=document.querySelector('#profile');grid.addEventListener('click',e=>{l
 const ids=['intro','world','city','festivals','characters','start'];
 const reader=document.querySelector('#reader'), hero=document.querySelector('#top'), nav=document.querySelector('.nav'), main=document.querySelector('main'), audio=document.querySelector('#bgm'), toggle=document.querySelector('#musicToggle'), status=document.querySelector('#musicStatus');
 let current=0, entered=false, opening=false, localURL=null;
-function showChapter(i){current=Math.max(0,Math.min(ids.length-1,i));ids.forEach((id,j)=>{const sec=document.getElementById(id),node=sec.parentElement.classList.contains('band')?sec.parentElement:sec;node.hidden=j!==current;node.classList.toggle('hidden',j!==current);sec.classList.remove('chapter-in');if(j===current){void sec.offsetWidth;sec.classList.add('chapter-in')}});document.querySelectorAll('.links a').forEach((a,j)=>{a.classList.toggle('active',j===current);if(j===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.querySelector('#chapterCount').textContent=`CHAPTER ${String(current+1).padStart(2,'0')} / 06`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===ids.length-1;main.scrollTop=0;nav.classList.remove('expanded');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false')}
+function showChapter(i){current=Math.max(0,Math.min(ids.length-1,i));ids.forEach((id,j)=>{const sec=document.getElementById(id),node=sec.parentElement.classList.contains('band')?sec.parentElement:sec;node.hidden=j!==current;node.classList.toggle('hidden',j!==current);sec.classList.remove('chapter-in');if(j===current){void sec.offsetWidth;sec.classList.add('chapter-in')}});document.querySelectorAll('.links a').forEach((a,j)=>{a.classList.toggle('active',j===current);if(j===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.querySelector('#chapterCount').textContent=`CHAPTER ${String(current+1).padStart(2,'0')} / 06`;document.querySelector('.chapter-controls').hidden=current===0;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===ids.length-1;main.scrollTop=0;nav.classList.remove('expanded');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false')}
 function petals(){const b=document.querySelector('#burst');b.replaceChildren();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<65;i++){const el=document.createElement('i');el.style.cssText=`--x:${Math.random()*100}%;--w:${8+Math.random()*16}px;--dur:${1.4+Math.random()*1.5}s;--delay:${Math.random()*.65}s;--dx:${(Math.random()-.5)*500}px`;b.append(el)}setTimeout(()=>b.replaceChildren(),3700)}
 const defaultTrack=audio.getAttribute('src');
 const defaultTitle='백귀연화 · Main Theme';let trackTitle=defaultTitle;
@@ -102,32 +103,39 @@ resetMusic.onclick=()=>{audio.pause();audio.src=defaultTrack;if(localURL)URL.rev
 document.querySelector('#enter').onclick=()=>{if(opening)return;opening=true;showChapter(0);reader.inert=false;hero.classList.add('opening');petals();playMusic();setTimeout(()=>{hero.hidden=true;hero.classList.add('hidden');entered=true;opening=false;document.querySelector('.links a').focus()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1350)};
 document.querySelector('.menu-toggle').onclick=e=>{const open=nav.classList.toggle('expanded');e.currentTarget.setAttribute('aria-expanded',String(open))};document.querySelector('#prev').onclick=()=>showChapter(current-1);document.querySelector('#next').onclick=()=>showChapter(current+1);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.hash.slice(1);if(ids.includes(id)){e.preventDefault();showChapter(ids.indexOf(id))}else if(id==='top'){e.preventDefault();if(opening)return;hero.hidden=false;hero.classList.remove('hidden','opening');reader.inert=true;entered=false;audio.pause();document.querySelector('#enter').focus()}});showChapter(0);
 
-// Prologue comic assets: assets/prologue/01.png ... 12.png (case-sensitive).
+// Continuous webtoon: assets/prologue/01.png ... 12.png (case-sensitive).
 const COMIC={folder:'assets/prologue/',total:12,extension:'.png'};
-const comic=document.querySelector('#prologueComic'), comicSelect=document.querySelector('#comicSelect'), comicStage=document.querySelector('#comicStage'), comicHost=document.querySelector('#comicImageHost'), comicMessage=document.querySelector('#comicMessage'), comicOriginal=document.querySelector('#comicOriginal');
-let comicPage=1, comicRequest=0;
+const comic=document.querySelector('#prologueComic');
+const comicStream=document.querySelector('#comicStream');
+const synopsis=document.querySelector('#prologueSynopsis');
 const comicNumber=n=>String(n).padStart(2,'0');
 const comicPath=n=>COMIC.folder+comicNumber(n)+COMIC.extension;
-for(let n=1;n<=COMIC.total;n++){const opt=document.createElement('option');opt.value=n;opt.textContent=comicNumber(n);comicSelect.append(opt)}
-function showComicPage(n,scroll=true){
-  comicPage=Math.max(1,Math.min(COMIC.total,Number(n)||1));
-  const request=++comicRequest, path=comicPath(comicPage), count=`${comicNumber(comicPage)} / ${comicNumber(COMIC.total)}`;
-  comicSelect.value=String(comicPage);document.querySelector('#comicCount').textContent=count;document.querySelector('#comicBottomCount').textContent=count;
-  document.querySelector('#comicProgress').style.width=`${comicPage/COMIC.total*100}%`;
-  comic.querySelectorAll('[data-comic-prev]').forEach(b=>b.disabled=comicPage===1);
-  comic.querySelectorAll('[data-comic-next]').forEach(b=>b.disabled=comicPage===COMIC.total);
-  document.querySelector('#comicEnd').hidden=true;
-  comicHost.replaceChildren();comicOriginal.hidden=true;comicStage.setAttribute('aria-busy','true');comicMessage.hidden=false;comicMessage.textContent='웹툰을 불러오는 중입니다…';
-  if(scroll){main.scrollTop+=comic.getBoundingClientRect().top-main.getBoundingClientRect().top-12;}
-  const img=new Image();img.className='comic-page';img.alt=`백귀연화 프롤로그 ${comicPage}페이지`;img.decoding='async';
-  img.onload=()=>{if(request!==comicRequest)return;comicHost.replaceChildren(img);comicHost.style.width='100%';comicMessage.hidden=true;comicStage.setAttribute('aria-busy','false');comicOriginal.href=path;comicOriginal.hidden=false;document.querySelector('#comicEnd').hidden=comicPage!==COMIC.total;};
-  img.onerror=()=>{if(request!==comicRequest)return;comicStage.setAttribute('aria-busy','false');comicMessage.replaceChildren();const title=document.createElement('strong');title.textContent=`${comicNumber(comicPage)}페이지를 불러올 수 없습니다.`;const help=document.createElement('p');help.textContent=`파일 경로를 확인해 주세요: ${path}`;const retry=document.createElement('button');retry.type='button';retry.className='comic-retry';retry.textContent='다시 불러오기';retry.onclick=()=>showComicPage(comicPage,false);comicMessage.append(title,help,retry);};
+for(let n=1;n<=COMIC.total;n++){
+  const path=comicPath(n), sheet=document.createElement('div');
+  sheet.className='comic-sheet pending';
+  const img=document.createElement('img');
+  img.className='comic-page';img.alt=`백귀연화 프롤로그 ${n}페이지`;
+  img.loading=n<=2?'eager':'lazy';img.decoding='async';
+  const message=document.createElement('div');message.className='comic-message';message.hidden=true;
+  const title=document.createElement('strong');title.textContent=`${comicNumber(n)}페이지를 불러올 수 없습니다.`;
+  const help=document.createElement('p');help.textContent=`파일 경로를 확인해 주세요: ${path}`;
+  const retry=document.createElement('button');retry.type='button';retry.className='comic-retry';retry.textContent='다시 불러오기';
+  message.append(title,help,retry);sheet.append(img,message);comicStream.append(sheet);
+  img.onload=()=>{sheet.classList.remove('pending');img.hidden=false;message.hidden=true};
+  img.onerror=()=>{sheet.classList.remove('pending');img.hidden=true;message.hidden=false};
+  retry.onclick=()=>{sheet.classList.add('pending');message.hidden=true;img.hidden=false;img.removeAttribute('src');img.src=path+'?retry='+Date.now()};
   img.src=path;
 }
-comic.querySelectorAll('[data-comic-prev]').forEach(b=>b.onclick=()=>showComicPage(comicPage-1));
-comic.querySelectorAll('[data-comic-next]').forEach(b=>b.onclick=()=>showComicPage(comicPage+1));
-comicSelect.onchange=()=>showComicPage(+comicSelect.value);
-comic.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,input,textarea'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=comicPage+(e.key==='ArrowRight'?1:-1);if(n>=1&&n<=COMIC.total)showComicPage(n)}});
-document.querySelector('#comicContinue').onclick=()=>showChapter(1);
-showComicPage(1,false);
+// Synopsis is a separate view within the same chapter; returning restores the comic position.
+let comicScroll=0;
+function showSynopsis(){comicScroll=main.scrollTop;comic.hidden=true;synopsis.hidden=false;main.scrollTop=0;document.querySelector('#synopsisTitle').focus({preventScroll:true});}
+function returnToComic(){synopsis.hidden=true;comic.hidden=false;main.scrollTop=comicScroll;document.querySelector('#comicSynopsis').focus({preventScroll:true});}
+function continueToWorld(){synopsis.hidden=true;comic.hidden=false;showChapter(1);document.querySelector('.links a[href="#world"]').focus({preventScroll:true});}
+document.querySelector('#comicSynopsis').onclick=showSynopsis;
+document.querySelector('#synopsisBack').onclick=returnToComic;
+document.querySelector('#comicContinue').onclick=continueToWorld;
+document.querySelector('#synopsisContinue').onclick=continueToWorld;
+// Selecting the prologue again always returns to its opening comic view.
+document.querySelector('.links a[href="#intro"]').addEventListener('click',()=>{synopsis.hidden=true;comic.hidden=false});
+document.querySelector('#enter').addEventListener('click',()=>{synopsis.hidden=true;comic.hidden=false});
 </script></body></html>
